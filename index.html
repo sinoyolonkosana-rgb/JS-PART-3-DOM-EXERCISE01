@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Magical Spell Generator</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+#spellArea {
+border: 2px dashed purple;
+min-height: 100px;
+margin: 20px auto;
+padding: 20px;
+width: 80%;
+font-size: 24px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- Set Up the Spellbook -->
+<h1>Welcome to the Magical Spell Generator!</h1>
+<div id="spellArea">Your spell will appear here...</div>
+
+<!-- Add the Spell Ingredients -->
+<button id="generateButton">Generate Spell</button>
+<button id="resetButton">Reset</button>
+
+<ul id="ingredientsList">
+<li>Dragon Scale</li>
+<li>Phoenix Feather</li>
+<li>Unicorn Horn</li>
+</ul>
+
+<script>
+const spellArea = document.getElementById('spellArea');
+const generateButton = document.getElementById('generateButton');
+const resetButton = document.getElementById('resetButton');
+const ingredientsList = document.getElementById('ingredientsList');
+
+const defaultText = "Your spell will appear here...";
+const defaultColor = "";
+
+// Make the Button Work + Countdown + Colorful Magic
+generateButton.addEventListener('click', function() {
+// 1. Get ingredients from the <ul>
+const ingredients = ingredientsList.getElementsByTagName('li');
+const randomIndex = Math.floor(Math.random() * ingredients.length);
+const chosenIngredient = ingredients[randomIndex].textContent;
+
+// 2. Countdown from 3 to 1, update text each second
+let count = 3;
+spellArea.textContent = count;
+
+const countdown = setInterval(function() {
+count--;
+
+if (count > 0) {
+spellArea.textContent = count;
+} else {
+clearInterval(countdown);
+
+// 3. Display the spell
+spellArea.textContent = `✨ Your spell uses: ${chosenIngredient}! ✨`;
+
+// 4. Change background to a random color using .style
+const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+spellArea.style.backgroundColor = randomColor;
+}
+}, 1000);
+});
+
+// Add a Reset Button
+resetButton.addEventListener('click', function() {
+spellArea.textContent = defaultText;
+spellArea.style.backgroundColor = defaultColor;
+});
+</script>
+
+</body>
+</html>
